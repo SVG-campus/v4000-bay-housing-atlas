@@ -685,21 +685,21 @@ export default function BayHousingAtlasApp() {
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-slate-800 text-slate-400">
-                      <th className="py-2 pr-3">Category</th>
-                      <th className="py-2 pr-3">Item</th>
-                      <th className="py-2 pr-3">Price</th>
-                      <th className="py-2 pr-3">Why Day-1 Mandatory</th>
-                      <th className="py-2">Link</th>
+                      <th className="px-3 py-2.5">Category</th>
+                      <th className="px-3 py-2.5">Item</th>
+                      <th className="px-3 py-2.5">Price</th>
+                      <th className="px-3 py-2.5">Why Day-1 Mandatory</th>
+                      <th className="px-3 py-2.5">Link</th>
                     </tr>
                   </thead>
                   <tbody>
                     {(phasing.phase1_must_buy_day1?.items || []).map((it) => (
-                      <tr key={it.sku_id} className="border-b border-slate-800/60">
-                        <td className="py-2 pr-3 font-semibold text-slate-300">{it.category_label}</td>
-                        <td className="py-2 pr-3 font-bold text-white">{it.name}</td>
-                        <td className="py-2 pr-3 font-semibold text-emerald-300">${it.price_usd.toFixed(2)}</td>
-                        <td className="py-2 pr-3 text-xs text-slate-300">{it.repeat_rule}</td>
-                        <td className="py-2">
+                      <tr key={it.sku_id} className="border-b border-slate-800/60 hover:bg-slate-800/30">
+                        <td className="px-3 py-2.5 align-top font-semibold text-slate-300">{it.category_label}</td>
+                        <td className="px-3 py-2.5 align-top font-bold text-white">{it.name}</td>
+                        <td className="px-3 py-2.5 align-top font-semibold text-emerald-300">${it.price_usd.toFixed(2)}</td>
+                        <td className="px-3 py-2.5 align-top text-xs text-slate-300">{it.repeat_rule}</td>
+                        <td className="px-3 py-2.5 align-top">
                           <a href={it.url} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
                             Open &rarr;
                           </a>
@@ -784,27 +784,27 @@ export default function BayHousingAtlasApp() {
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-slate-800 text-slate-400">
-                      <th className="py-2 pr-3">Service</th>
-                      <th className="py-2 pr-3">Monthly</th>
-                      <th className="py-2 pr-3">Setup Fee</th>
-                      <th className="py-2 pr-3">6-Mo Cost</th>
-                      <th className="py-2 pr-3">12-Mo Cost</th>
-                      <th className="py-2 pr-3">Year-1 Equity</th>
-                      <th className="py-2 pr-3">Breakeven vs Buy</th>
-                      <th className="py-2">v4000 Verdict</th>
+                      <th className="px-3 py-2.5">Service</th>
+                      <th className="px-3 py-2.5">Monthly</th>
+                      <th className="px-3 py-2.5">Setup Fee</th>
+                      <th className="px-3 py-2.5">6-Mo Cost</th>
+                      <th className="px-3 py-2.5">12-Mo Cost</th>
+                      <th className="px-3 py-2.5">Year-1 Equity</th>
+                      <th className="px-3 py-2.5">Breakeven vs Buy</th>
+                      <th className="px-3 py-2.5">v4000 Verdict</th>
                     </tr>
                   </thead>
                   <tbody>
                     {rentals.map((r, i) => (
-                      <tr key={i} className="border-b border-slate-800/60">
-                        <td className="py-3 pr-3 font-bold text-white">{r.service}</td>
-                        <td className="py-3 pr-3 text-amber-300">${r.monthly_usd.toLocaleString()}</td>
-                        <td className="py-3 pr-3">${r.setup_fees_usd.toLocaleString()}</td>
-                        <td className="py-3 pr-3">${r.cost_6mo.toLocaleString()}</td>
-                        <td className="py-3 pr-3 font-bold text-rose-300">${r.cost_12mo.toLocaleString()}</td>
-                        <td className="py-3 pr-3 text-slate-400">${r.year1_equity_usd.toLocaleString()}</td>
-                        <td className="py-3 pr-3 text-cyan-300">{r.breakeven_vs_day1_buy_days} days</td>
-                        <td className="py-3 text-xs text-slate-300">{r.verdict}</td>
+                      <tr key={i} className="border-b border-slate-800/60 hover:bg-slate-800/30">
+                        <td className="px-3 py-3 align-top font-bold text-white">{r.service}</td>
+                        <td className="px-3 py-3 align-top text-amber-300">${r.monthly_usd.toLocaleString()}</td>
+                        <td className="px-3 py-3 align-top">${r.setup_fees_usd.toLocaleString()}</td>
+                        <td className="px-3 py-3 align-top">${r.cost_6mo.toLocaleString()}</td>
+                        <td className="px-3 py-3 align-top font-bold text-rose-300">${r.cost_12mo.toLocaleString()}</td>
+                        <td className="px-3 py-3 align-top text-slate-400">${r.year1_equity_usd.toLocaleString()}</td>
+                        <td className="px-3 py-3 align-top text-cyan-300">{r.breakeven_vs_day1_buy_days} days</td>
+                        <td className="px-3 py-3 align-top text-xs text-slate-300">{r.verdict}</td>
                       </tr>
                     ))}
                   </tbody>

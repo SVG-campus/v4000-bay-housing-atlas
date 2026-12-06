@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --bg: #080d18;
   --panel: #111827;
@@ -11,28 +13,33 @@
   --red: #f87171;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-}
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
 
-button {
-  cursor: pointer;
-  font-family: inherit;
-}
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
 
-input, select, textarea {
-  font-family: inherit;
-}
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
 
-a {
-  color: var(--accent);
+  a {
+    color: var(--accent);
+  }
 }
