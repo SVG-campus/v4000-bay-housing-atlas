@@ -164,12 +164,12 @@ const STORAGE_KEY = "aw_v4000_bay_housing_v1";
 
 export default function BayHousingAtlasApp() {
   const [tab, setTab] = useState<TabKey>("listings");
-  const [maxRent, setMaxRent] = useState<number>(2250);
+  const [maxRent, setMaxRent] = useState<number>(3650);
   const [targetHub, setTargetHub] = useState<"all" | "apple" | "meta">("all");
   const [tierFilter, setTierFilter] = useState<number | "all">("all");
   const [catFilter, setCatFilter] = useState<string>("all");
   const [itemSearch, setItemSearch] = useState<string>("");
-  const [simRent, setSimRent] = useState<number>(1899);
+  const [simRent, setSimRent] = useState<number>(2995);
   const [simUtils, setSimUtils] = useState<number>(150);
   const [simLiving, setSimLiving] = useState<number>(1150);
   const [shortlisted, setShortlisted] = useState<Record<string, boolean>>({});
@@ -317,7 +317,7 @@ export default function BayHousingAtlasApp() {
   const simNineMonthNet = simMonthlyNet * 9;
 
   const tabs: { key: TabKey; label: string }[] = [
-    { key: "listings", label: `Verified Cheap Studios (${pockets.length})` },
+    { key: "listings", label: `Verified 2BR & 1BR+Office (${pockets.length})` },
     { key: "essentials", label: `Home Essentials T1-T3 (${essentials.length})` },
     { key: "phasing", label: "Move-In Buy Lists (1-4)" },
     { key: "rental", label: "Rental Services vs Owning ($1k/mo?)" },
@@ -336,17 +336,17 @@ export default function BayHousingAtlasApp() {
                 {data.meta?.system_tag || "AW-V4000-BAY-HOUSING-ATLAS"}
               </p>
               <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
-                Palo Alto &ndash; Cupertino Solo Studio, Home Essentials &amp; Move-In Atlas
+                Palo Alto &ndash; Cupertino 2BR &amp; 1BR+Office Housing, Essentials &amp; Move-In Atlas
               </h1>
               <p className="mt-1 text-sm text-slate-400">
-                Ranked on {data.home_gpu_receipt?.gpu_hardware || data.meta?.gpu_receipt?.gpu_hardware || "RunPod RTX 4090"} &bull;{" "}
-                Cupertino Avg: ${data.meta?.cupertino_studio_avg_usd}/mo &bull; Palo Alto Avg: $
-                {data.meta?.palo_alto_studio_avg_usd}/mo &bull; {saveMsg || "Blob Ready"}
+                Ranked on {data.meta?.gpu_receipt?.gpu_hardware || data.home_gpu_receipt?.gpu_hardware || "RunPod RTX 4090"} &bull;{" "}
+                Cupertino 2BR Avg: ${(data.meta as any)?.cupertino_2br_avg_usd || 4500}/mo &bull; Palo Alto 2BR Avg: $
+                {(data.meta as any)?.palo_alto_2br_avg_usd || 4515}/mo &bull; {saveMsg || "Blob Ready"}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
-                Cheapest Live Solo Floor: $1,800&ndash;$1,899/mo
+                Cheapest Live 2BR Floor: $2,895&ndash;$2,995/mo (vs $4,500+ Avg)
               </div>
               <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300">
                 Day-1 Move-In Kit: ${phasing?.phase1_must_buy_day1?.subtotal_usd.toLocaleString() || "1,686.82"}
@@ -386,11 +386,11 @@ export default function BayHousingAtlasApp() {
 
             <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-semibold text-slate-300">Max Rent: ${maxRent}/mo</span>
+                <span className="font-semibold text-slate-300">Max Rent (2BR / 1BR+Den): ${maxRent}/mo</span>
                 <input
                   type="range"
-                  min={1800}
-                  max={2400}
+                  min={2800}
+                  max={4200}
                   step={50}
                   value={maxRent}
                   onChange={(e) => setMaxRent(Number(e.target.value))}
@@ -775,7 +775,7 @@ export default function BayHousingAtlasApp() {
                 Even over 12 months, <strong className="text-cyan-300">CORT ($4,164.80)</strong> costs more than buying
                 an entire Tier 1 studio (<strong className="text-emerald-300">$3,740.77</strong>) outright. Use{" "}
                 <strong className="text-white">Blueground</strong> only if you want a 30-day April landing bridge while
-                touring permanent unfurnished studios.
+                touring permanent unfurnished 2BR or 1BR+Office apartments.
               </p>
             </section>
 
@@ -818,15 +818,15 @@ export default function BayHousingAtlasApp() {
           <div className="space-y-6">
             <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
               <h2 className="text-lg font-bold text-white">
-                Interactive Apr&ndash;Dec 2027 Solo Rent &amp; Savings Calculator ($2k/wk Run-Rate)
+                Interactive Apr&ndash;Dec 2027 2BR / 1BR+Office Rent &amp; Savings Calculator ($2k/wk Run-Rate)
               </h2>
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-4">
-                  <label className="text-xs font-semibold text-slate-400">Target Studio Rent: ${simRent}/mo</label>
+                  <label className="text-xs font-semibold text-slate-400">Target 2BR / 1BR+Office Rent: ${simRent}/mo</label>
                   <input
                     type="range"
-                    min={1750}
-                    max={3200}
+                    min={2700}
+                    max={4500}
                     step={25}
                     value={simRent}
                     onChange={(e) => setSimRent(Number(e.target.value))}
@@ -913,7 +913,7 @@ export default function BayHousingAtlasApp() {
 
         {tab === "commute" && (
           <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-            <h2 className="text-lg font-bold text-white">Commute &amp; Savings Matrix Across All 10 Verified Studios</h2>
+            <h2 className="text-lg font-bold text-white">Commute &amp; Savings Matrix Across All {pockets.length} Verified 2BR &amp; 1BR+Office Units</h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
@@ -924,7 +924,7 @@ export default function BayHousingAtlasApp() {
                     <th className="py-2 pr-3">Apple Park</th>
                     <th className="py-2 pr-3">Meta MPK</th>
                     <th className="py-2 pr-3">Amazon SVL</th>
-                    <th className="py-2">Savings vs PA $3,107</th>
+                    <th className="py-2">Savings vs PA 2BR Avg ($4,515)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -952,7 +952,7 @@ export default function BayHousingAtlasApp() {
               <div className="mt-3 space-y-2">
                 {pockets.filter((p) => shortlisted[p.id]).length === 0 ? (
                   <p className="text-sm text-slate-400">
-                    No properties shortlisted yet &mdash; click &ldquo;Shortlist Tour&rdquo; on any studio in Tab 1.
+                    No properties shortlisted yet &mdash; click &ldquo;Shortlist Tour&rdquo; on any 2BR / 1BR+Office listing in Tab 1.
                   </p>
                 ) : (
                   pockets
