@@ -3,7 +3,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import rawData from "@/data/bay_housing_data.json";
 
-type TabKey = "listings" | "calculator" | "commute" | "shortlist";
+type TabKey =
+  | "listings"
+  | "essentials"
+  | "phasing"
+  | "rental"
+  | "calculator"
+  | "commute"
+  | "shortlist";
 
 interface CustomEntry {
   id: string;
@@ -14,16 +21,159 @@ interface CustomEntry {
   createdAt: string;
 }
 
+interface ExtraLink {
+  label: string;
+  url: string;
+}
+
+interface CatalogSku {
+  category: string;
+  tier: number;
+  sku_id: string;
+  name: string;
+  price_usd: number;
+  recommended_qty: number;
+  phase: number;
+  v4000_score: number;
+  utility_per_100usd: number;
+  category_label: string;
+  price_note: string;
+  repeat_rule: string;
+  verification: string;
+  url: string;
+  extra_links: ExtraLink[];
+}
+
+interface CuratedPhaseItem {
+  name: string;
+  price_usd: number;
+  url: string;
+  why: string;
+}
+
+interface RentalRow {
+  service: string;
+  monthly_usd: number;
+  setup_fees_usd: number;
+  cost_6mo: number;
+  cost_12mo: number;
+  year1_equity_usd: number;
+  breakeven_vs_day1_buy_days: number;
+  verdict: string;
+}
+
+interface HousingAtlasData {
+  meta: {
+    system_tag?: string;
+    gpu_receipt?: { gpu_hardware?: string };
+    cupertino_studio_avg_usd?: number;
+    palo_alto_studio_avg_usd?: number;
+  };
+  housing_pockets_ranked: Array<{
+    id: string;
+    pocket: string;
+    property: string;
+    unit_type: string;
+    rent_usd: number;
+    commute_apple_min: number;
+    commute_meta_min: number;
+    commute_amazon_svl_min: number;
+    savings_vs_cupertino_avg: number;
+    savings_vs_palo_alto_avg: number;
+    transit_fit: string;
+    url: string;
+    verification: string;
+    notes: string;
+    v4000_score: number;
+    commute_rent_utility: number;
+    hjb_savings_safety: number;
+    v4000_rank: number;
+  }>;
+  cashflow_budget_2027: Array<{
+    month: string;
+    gross_inflow: number;
+    living_base: number;
+    wardrobe_tranche: number;
+    rent: number;
+    notes: string;
+    total_outflow: number;
+    net_pretax_savings: number;
+    cum_gross_inflow: number;
+    cum_pretax_cash: number;
+  }>;
+  bay_neighborhood_guidance: Array<{ zone: string; why: string }>;
+  home_gpu_receipt?: {
+    pod_id?: string;
+    selected_gpu?: string;
+    gpu_hardware?: string;
+    wall_seconds?: number;
+  };
+  home_gpu_telemetry?: {
+    model?: string;
+    gpu_name?: string;
+    elapsed_gpu_seconds?: number;
+    banach_contraction?: {
+      gamma: number;
+      final_linf_residual: number;
+      iterations: number;
+      converged: boolean;
+    };
+    tier_totals_all_15_categories?: {
+      tier1_starter_complete_usd: number;
+      tier2_bifl_complete_usd: number;
+      tier3_apex_legacy_usd: number;
+      phase1_must_buy_day1_usd: number;
+      phase2_buy_next_wk2_4_usd: number;
+    };
+  };
+  home_essentials_catalog?: CatalogSku[];
+  phased_acquisition_plan?: {
+    phase1_must_buy_day1?: {
+      title: string;
+      target_timing: string;
+      subtotal_usd: number;
+      est_with_9pct_ca_tax_usd: number;
+      items: CatalogSku[];
+    };
+    phase2_buy_next_wk2_4?: {
+      title: string;
+      target_timing: string;
+      optimal_mixed_subtotal_usd: number;
+      pure_tier2_step_usd: number;
+      items: CuratedPhaseItem[];
+    };
+    phase3_month2_3_hosting?: {
+      title: string;
+      target_timing: string;
+      optimal_mixed_subtotal_usd: number;
+      items: CuratedPhaseItem[];
+    };
+    phase4_got_everything_master?: {
+      title: string;
+      all_tier1_complete_usd: number;
+      v4000_optimal_mixed_complete_usd: number;
+      all_tier2_bifl_complete_usd: number;
+      all_tier3_apex_legacy_usd: number;
+    };
+  };
+  furnishing_service_comparison?: RentalRow[];
+}
+
+const data = rawData as unknown as HousingAtlasData;
 const STORAGE_KEY = "aw_v4000_bay_housing_v1";
 
 export default function BayHousingAtlasApp() {
   const [tab, setTab] = useState<TabKey>("listings");
   const [maxRent, setMaxRent] = useState<number>(2250);
   const [targetHub, setTargetHub] = useState<"all" | "apple" | "meta">("all");
+  const [tierFilter, setTierFilter] = useState<number | "all">("all");
+  const [catFilter, setCatFilter] = useState<string>("all");
+  const [itemSearch, setItemSearch] = useState<string>("");
   const [simRent, setSimRent] = useState<number>(1899);
   const [simUtils, setSimUtils] = useState<number>(150);
   const [simLiving, setSimLiving] = useState<number>(1150);
   const [shortlisted, setShortlisted] = useState<Record<string, boolean>>({});
+  const [ownedSkus, setOwnedSkus] = useState<Record<string, boolean>>({});
   const [customEntries, setCustomEntries] = useState<CustomEntry[]>([]);
   const [newTitle, setNewTitle] = useState("");
   const [newTier, setNewTier] = useState("Tour Scheduled");
@@ -37,11 +187,14 @@ export default function BayHousingAtlasApp() {
         if (res.ok) {
           const d = await res.json();
           setCustomEntries(d.customEntries || []);
-          const map: Record<string, boolean> = {};
+          const shortMap: Record<string, boolean> = {};
+          const ownMap: Record<string, boolean> = {};
           Object.entries(d.domainNotes || {}).forEach(([k, v]) => {
-            if (v === "SHORTLIST") map[k] = true;
+            if (v === "SHORTLIST") shortMap[k] = true;
+            if (v === "OWNED" && k.startsWith("OWN_")) ownMap[k.slice(4)] = true;
           });
-          setShortlisted(map);
+          setShortlisted(shortMap);
+          setOwnedSkus(ownMap);
           return;
         }
       } catch {
@@ -53,6 +206,7 @@ export default function BayHousingAtlasApp() {
           const p = JSON.parse(raw);
           setCustomEntries(p.customEntries || []);
           setShortlisted(p.shortlisted || {});
+          setOwnedSkus(p.ownedSkus || {});
         }
       } catch {
         // ignore
@@ -60,15 +214,26 @@ export default function BayHousingAtlasApp() {
     })();
   }, []);
 
-  async function persist(nextEntries: CustomEntry[], nextShort: Record<string, boolean>) {
+  async function persist(
+    nextEntries: CustomEntry[],
+    nextShort: Record<string, boolean>,
+    nextOwned: Record<string, boolean>
+  ) {
     setCustomEntries(nextEntries);
     setShortlisted(nextShort);
+    setOwnedSkus(nextOwned);
     const domainNotes: Record<string, string> = {};
     Object.entries(nextShort).forEach(([k, v]) => {
       if (v) domainNotes[k] = "SHORTLIST";
     });
+    Object.entries(nextOwned).forEach(([k, v]) => {
+      if (v) domainNotes[`OWN_${k}`] = "OWNED";
+    });
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ customEntries: nextEntries, shortlisted: nextShort }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ customEntries: nextEntries, shortlisted: nextShort, ownedSkus: nextOwned })
+      );
     } catch {
       // ignore
     }
@@ -85,7 +250,11 @@ export default function BayHousingAtlasApp() {
   }
 
   function toggleShortlist(id: string) {
-    persist(customEntries, { ...shortlisted, [id]: !shortlisted[id] });
+    persist(customEntries, { ...shortlisted, [id]: !shortlisted[id] }, ownedSkus);
+  }
+
+  function toggleOwned(skuId: string) {
+    persist(customEntries, shortlisted, { ...ownedSkus, [skuId]: !ownedSkus[skuId] });
   }
 
   function addTourNote(e: React.FormEvent) {
@@ -99,12 +268,12 @@ export default function BayHousingAtlasApp() {
       notes: newNotes.trim(),
       createdAt: new Date().toISOString().slice(0, 10),
     };
-    persist([entry, ...customEntries], shortlisted);
+    persist([entry, ...customEntries], shortlisted, ownedSkus);
     setNewTitle("");
     setNewNotes("");
   }
 
-  const pockets = rawData.housing_pockets_ranked || [];
+  const pockets = data.housing_pockets_ranked || [];
   const filteredPockets = useMemo(() => {
     return pockets.filter((p) => {
       if (p.rent_usd > maxRent) return false;
@@ -114,6 +283,34 @@ export default function BayHousingAtlasApp() {
     });
   }, [pockets, maxRent, targetHub]);
 
+  const essentials = useMemo(() => data.home_essentials_catalog || [], []);
+  const categories = useMemo(() => {
+    const seen = new Set<string>();
+    essentials.forEach((x) => seen.add(x.category_label));
+    return Array.from(seen);
+  }, [essentials]);
+
+  const filteredEssentials = useMemo(() => {
+    const q = itemSearch.trim().toLowerCase();
+    return essentials.filter((item) => {
+      if (tierFilter !== "all" && item.tier !== tierFilter) return false;
+      if (catFilter !== "all" && item.category_label !== catFilter) return false;
+      if (
+        q &&
+        !item.name.toLowerCase().includes(q) &&
+        !item.category_label.toLowerCase().includes(q) &&
+        !item.repeat_rule.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [essentials, tierFilter, catFilter, itemSearch]);
+
+  const phasing = data.phased_acquisition_plan;
+  const rentals = data.furnishing_service_comparison || [];
+  const homeTel = data.home_gpu_telemetry;
+
   const monthlyAprInflow = 8660;
   const simTotalOutflow = simRent + simUtils + simLiving;
   const simMonthlyNet = monthlyAprInflow - simTotalOutflow;
@@ -121,9 +318,12 @@ export default function BayHousingAtlasApp() {
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: "listings", label: `Verified Cheap Studios (${pockets.length})` },
-    { key: "calculator", label: "Apr Move Savings & Cashflow Simulator" },
-    { key: "commute", label: "Apple / Meta / Amazon Commute Matrix" },
-    { key: "shortlist", label: "Saved Tour Shortlist & Checklist" },
+    { key: "essentials", label: `Home Essentials T1-T3 (${essentials.length})` },
+    { key: "phasing", label: "Move-In Buy Lists (1-4)" },
+    { key: "rental", label: "Rental Services vs Owning ($1k/mo?)" },
+    { key: "calculator", label: "Apr Move Cashflow Simulator" },
+    { key: "commute", label: "Commute Matrix" },
+    { key: "shortlist", label: "Tour Shortlist" },
   ];
 
   return (
@@ -133,15 +333,15 @@ export default function BayHousingAtlasApp() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
-                {rawData.meta?.system_tag || "AW-V4000-BAY-HOUSING-ATLAS"}
+                {data.meta?.system_tag || "AW-V4000-BAY-HOUSING-ATLAS"}
               </p>
               <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
-                Palo Alto &ndash; Cupertino Solo Studio &amp; April 2027 Relocation Atlas
+                Palo Alto &ndash; Cupertino Solo Studio, Home Essentials &amp; Move-In Atlas
               </h1>
               <p className="mt-1 text-sm text-slate-400">
-                Ranked on {rawData.meta?.gpu_receipt?.gpu_hardware || "RunPod RTX 4090"} &bull; Cupertino Avg: $
-                {rawData.meta?.cupertino_studio_avg_usd}/mo &bull; Palo Alto Avg: $
-                {rawData.meta?.palo_alto_studio_avg_usd}/mo &bull; {saveMsg || "Blob Ready"}
+                Ranked on {data.home_gpu_receipt?.gpu_hardware || data.meta?.gpu_receipt?.gpu_hardware || "RunPod RTX 4090"} &bull;{" "}
+                Cupertino Avg: ${data.meta?.cupertino_studio_avg_usd}/mo &bull; Palo Alto Avg: $
+                {data.meta?.palo_alto_studio_avg_usd}/mo &bull; {saveMsg || "Blob Ready"}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -149,7 +349,7 @@ export default function BayHousingAtlasApp() {
                 Cheapest Live Solo Floor: $1,800&ndash;$1,899/mo
               </div>
               <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300">
-                Age 55+/62+ Senior Units Excluded
+                Day-1 Move-In Kit: ${phasing?.phase1_must_buy_day1?.subtotal_usd.toLocaleString() || "1,686.82"}
               </div>
             </div>
           </div>
@@ -176,7 +376,7 @@ export default function BayHousingAtlasApp() {
         {tab === "listings" && (
           <div className="space-y-6">
             <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-              {(rawData.bay_neighborhood_guidance || []).map((g, i) => (
+              {(data.bay_neighborhood_guidance || []).map((g, i) => (
                 <div key={i} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
                   <p className="text-xs font-bold text-cyan-300">{g.zone}</p>
                   <p className="mt-1.5 text-xs text-slate-300">{g.why}</p>
@@ -286,6 +486,334 @@ export default function BayHousingAtlasApp() {
           </div>
         )}
 
+        {tab === "essentials" && (
+          <div className="space-y-6">
+            <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                <p className="text-xs text-slate-400">All 15 Categories: Tier 1 Complete</p>
+                <p className="mt-1 text-xl font-extrabold text-emerald-400">
+                  ${homeTel?.tier_totals_all_15_categories?.tier1_starter_complete_usd.toLocaleString() || "3,740.77"}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-400">Zero-compromise functional starter kit</p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                <p className="text-xs text-slate-400">All 15 Categories: Tier 2 BIFL</p>
+                <p className="mt-1 text-xl font-extrabold text-cyan-300">
+                  ${homeTel?.tier_totals_all_15_categories?.tier2_bifl_complete_usd.toLocaleString() || "10,459.82"}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-400">Solid walnut, 5-ply clad, 820 GSM, HEPA</p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                <p className="text-xs text-slate-400">All 15 Categories: Tier 3 Apex</p>
+                <p className="mt-1 text-xl font-extrabold text-amber-300">
+                  ${homeTel?.tier_totals_all_15_categories?.tier3_apex_legacy_usd.toLocaleString() || "23,674.41"}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-400">DWR Eames, Knoll Saarinen, LG OLED, PS5 Pro</p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                <p className="text-xs text-slate-400">v4000 Optimal Mixed Complete</p>
+                <p className="mt-1 text-xl font-extrabold text-white">
+                  ${phasing?.phase4_got_everything_master?.v4000_optimal_mixed_complete_usd.toLocaleString() || "5,796.64"}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Banach L&infin;={homeTel?.banach_contraction?.final_linf_residual ?? 0.0} ({homeTel?.banach_contraction?.iterations ?? 14} iters)
+                </p>
+              </div>
+            </section>
+
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <div className="flex gap-1.5">
+                {(["all", 1, 2, 3] as const).map((t) => (
+                  <button
+                    key={String(t)}
+                    onClick={() => setTierFilter(t)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                      tierFilter === t ? "bg-cyan-400 text-slate-950" : "bg-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {t === "all" ? "All Tiers (45)" : `Tier ${t}`}
+                  </button>
+                ))}
+              </div>
+              <select
+                value={catFilter}
+                onChange={(e) => setCatFilter(e.target.value)}
+                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white"
+              >
+                <option value="all">All 15 Home Categories</option>
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <input
+                value={itemSearch}
+                onChange={(e) => setItemSearch(e.target.value)}
+                placeholder="Search bed, knife, TV, sofa, blinds, towels..."
+                className="min-w-[220px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white"
+              />
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {filteredEssentials.map((item) => {
+                const isOwned = !!ownedSkus[item.sku_id];
+                const tierColor =
+                  item.tier === 1
+                    ? "bg-emerald-500/15 text-emerald-300"
+                    : item.tier === 2
+                    ? "bg-cyan-500/15 text-cyan-300"
+                    : "bg-amber-500/15 text-amber-300";
+                return (
+                  <div
+                    key={item.sku_id}
+                    className={`flex flex-col justify-between rounded-xl border p-4 ${
+                      isOwned ? "border-emerald-500/60 bg-emerald-950/20" : "border-slate-800 bg-slate-900/70"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`rounded px-2 py-0.5 text-[11px] font-bold ${tierColor}`}>
+                          Tier {item.tier} &bull; Phase {item.phase} &bull; v4000 {item.v4000_score}
+                        </span>
+                        <span className="text-base font-extrabold text-white">
+                          ${item.price_usd.toLocaleString()}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        {item.category_label}
+                      </p>
+                      <h3 className="mt-1 text-sm font-bold text-white">{item.name}</h3>
+                      <p className="mt-1 text-[11px] font-semibold text-cyan-300">{item.price_note}</p>
+                      <p className="mt-2 text-xs text-slate-300">{item.repeat_rule}</p>
+                      {item.extra_links && item.extra_links.length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {item.extra_links.map((el, idx) => (
+                            <a
+                              key={idx}
+                              href={el.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] text-cyan-300 hover:border-cyan-400"
+                            >
+                              {el.label} &rarr;
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="mt-3 flex items-center justify-between border-t border-slate-800 pt-2.5 text-[11px]">
+                      <button
+                        onClick={() => toggleOwned(item.sku_id)}
+                        className={`rounded px-2 py-1 font-semibold ${
+                          isOwned
+                            ? "bg-emerald-500 text-slate-950"
+                            : "border border-slate-700 text-slate-300 hover:border-emerald-400"
+                        }`}
+                      >
+                        {isOwned ? "Owned" : "Mark Owned"}
+                      </button>
+                      <span className="text-slate-500">{item.verification}</span>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-cyan-400 hover:underline"
+                      >
+                        Buy Link &rarr;
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {tab === "phasing" && phasing && (
+          <div className="space-y-6">
+            <section className="grid gap-4 md:grid-cols-4">
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/20 p-4">
+                <p className="text-xs font-bold uppercase text-emerald-300">List 1: Must-Buy Day 1</p>
+                <p className="mt-1 text-2xl font-extrabold text-white">
+                  ${phasing.phase1_must_buy_day1?.subtotal_usd.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  ~${phasing.phase1_must_buy_day1?.est_with_9pct_ca_tax_usd.toLocaleString()} incl. 9.13% CA tax
+                </p>
+              </div>
+              <div className="rounded-xl border border-cyan-500/40 bg-cyan-950/20 p-4">
+                <p className="text-xs font-bold uppercase text-cyan-300">List 2: Buy-Next (Wks 2&ndash;4)</p>
+                <p className="mt-1 text-2xl font-extrabold text-white">
+                  ${phasing.phase2_buy_next_wk2_4?.optimal_mixed_subtotal_usd.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  Pure Tier 2 alt: ${phasing.phase2_buy_next_wk2_4?.pure_tier2_step_usd.toLocaleString()}
+                </p>
+              </div>
+              <div className="rounded-xl border border-amber-500/40 bg-amber-950/20 p-4">
+                <p className="text-xs font-bold uppercase text-amber-300">List 3: Need-Later (Mo 2&ndash;3)</p>
+                <p className="mt-1 text-2xl font-extrabold text-white">
+                  ${phasing.phase3_month2_3_hosting?.optimal_mixed_subtotal_usd.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs text-slate-300">Sofa, 65&Prime; MiniLED TV, Console, Clad Set</p>
+              </div>
+              <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+                <p className="text-xs font-bold uppercase text-slate-300">List 4: Complete Apartment</p>
+                <p className="mt-1 text-2xl font-extrabold text-cyan-300">
+                  ${phasing.phase4_got_everything_master?.v4000_optimal_mixed_complete_usd.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  T1: ${phasing.phase4_got_everything_master?.all_tier1_complete_usd.toLocaleString()} &bull; T2: $
+                  {phasing.phase4_got_everything_master?.all_tier2_bifl_complete_usd.toLocaleString()} &bull; T3: $
+                  {phasing.phase4_got_everything_master?.all_tier3_apex_legacy_usd.toLocaleString()}
+                </p>
+              </div>
+            </section>
+
+            <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-lg font-bold text-emerald-300">{phasing.phase1_must_buy_day1?.title}</h2>
+                  <p className="text-xs text-slate-400">{phasing.phase1_must_buy_day1?.target_timing}</p>
+                </div>
+                <span className="rounded-lg bg-emerald-500/15 px-3 py-1 text-sm font-bold text-emerald-300">
+                  ${phasing.phase1_must_buy_day1?.subtotal_usd.toLocaleString()}
+                </span>
+              </div>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-2 pr-3">Category</th>
+                      <th className="py-2 pr-3">Item</th>
+                      <th className="py-2 pr-3">Price</th>
+                      <th className="py-2 pr-3">Why Day-1 Mandatory</th>
+                      <th className="py-2">Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(phasing.phase1_must_buy_day1?.items || []).map((it) => (
+                      <tr key={it.sku_id} className="border-b border-slate-800/60">
+                        <td className="py-2 pr-3 font-semibold text-slate-300">{it.category_label}</td>
+                        <td className="py-2 pr-3 font-bold text-white">{it.name}</td>
+                        <td className="py-2 pr-3 font-semibold text-emerald-300">${it.price_usd.toFixed(2)}</td>
+                        <td className="py-2 pr-3 text-xs text-slate-300">{it.repeat_rule}</td>
+                        <td className="py-2">
+                          <a href={it.url} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
+                            Open &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="grid gap-4 lg:grid-cols-2">
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-bold text-cyan-300">{phasing.phase2_buy_next_wk2_4?.title}</h2>
+                  <span className="text-sm font-extrabold text-white">
+                    ${phasing.phase2_buy_next_wk2_4?.optimal_mixed_subtotal_usd.toLocaleString()}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-slate-400">{phasing.phase2_buy_next_wk2_4?.target_timing}</p>
+                <div className="mt-3 space-y-2.5">
+                  {(phasing.phase2_buy_next_wk2_4?.items || []).map((it, idx) => (
+                    <div key={idx} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-white">{it.name}</span>
+                        <span className="font-bold text-cyan-300">${it.price_usd.toFixed(2)}</span>
+                      </div>
+                      <p className="mt-1 text-slate-400">{it.why}</p>
+                      <a href={it.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-cyan-400 hover:underline">
+                        Direct Link &rarr;
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-bold text-amber-300">{phasing.phase3_month2_3_hosting?.title}</h2>
+                  <span className="text-sm font-extrabold text-white">
+                    ${phasing.phase3_month2_3_hosting?.optimal_mixed_subtotal_usd.toLocaleString()}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-slate-400">{phasing.phase3_month2_3_hosting?.target_timing}</p>
+                <div className="mt-3 space-y-2.5">
+                  {(phasing.phase3_month2_3_hosting?.items || []).map((it, idx) => (
+                    <div key={idx} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-white">{it.name}</span>
+                        <span className="font-bold text-amber-300">${it.price_usd.toFixed(2)}</span>
+                      </div>
+                      <p className="mt-1 text-slate-400">{it.why}</p>
+                      <a href={it.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-cyan-400 hover:underline">
+                        Direct Link &rarr;
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {tab === "rental" && (
+          <div className="space-y-6">
+            <section className="rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-5">
+              <h2 className="text-lg font-bold text-white">
+                v4000 Verdict: Do NOT Use a $1,000/mo Furnishing Rental &mdash; Buy Phased List 1 ($1,687) Outright
+              </h2>
+              <p className="mt-2 text-sm text-slate-300">
+                Your Day-1 Optimal Mixed Kit costs <strong className="text-emerald-300">$1,686.82</strong> (~1.7 months
+                of a $1,000/mo concierge rental) and gives you <strong className="text-white">100% ownership</strong>.
+                Even over 12 months, <strong className="text-cyan-300">CORT ($4,164.80)</strong> costs more than buying
+                an entire Tier 1 studio (<strong className="text-emerald-300">$3,740.77</strong>) outright. Use{" "}
+                <strong className="text-white">Blueground</strong> only if you want a 30-day April landing bridge while
+                touring permanent unfurnished studios.
+              </p>
+            </section>
+
+            <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-2 pr-3">Service</th>
+                      <th className="py-2 pr-3">Monthly</th>
+                      <th className="py-2 pr-3">Setup Fee</th>
+                      <th className="py-2 pr-3">6-Mo Cost</th>
+                      <th className="py-2 pr-3">12-Mo Cost</th>
+                      <th className="py-2 pr-3">Year-1 Equity</th>
+                      <th className="py-2 pr-3">Breakeven vs Buy</th>
+                      <th className="py-2">v4000 Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rentals.map((r, i) => (
+                      <tr key={i} className="border-b border-slate-800/60">
+                        <td className="py-3 pr-3 font-bold text-white">{r.service}</td>
+                        <td className="py-3 pr-3 text-amber-300">${r.monthly_usd.toLocaleString()}</td>
+                        <td className="py-3 pr-3">${r.setup_fees_usd.toLocaleString()}</td>
+                        <td className="py-3 pr-3">${r.cost_6mo.toLocaleString()}</td>
+                        <td className="py-3 pr-3 font-bold text-rose-300">${r.cost_12mo.toLocaleString()}</td>
+                        <td className="py-3 pr-3 text-slate-400">${r.year1_equity_usd.toLocaleString()}</td>
+                        <td className="py-3 pr-3 text-cyan-300">{r.breakeven_vs_day1_buy_days} days</td>
+                        <td className="py-3 text-xs text-slate-300">{r.verdict}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        )}
+
         {tab === "calculator" && (
           <div className="space-y-6">
             <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
@@ -363,7 +891,7 @@ export default function BayHousingAtlasApp() {
                     </tr>
                   </thead>
                   <tbody>
-                    {(rawData.cashflow_budget_2027 || []).map((m, i) => (
+                    {(data.cashflow_budget_2027 || []).map((m, i) => (
                       <tr key={i} className="border-b border-slate-800/60">
                         <td className="py-2 pr-3 font-semibold text-white">{m.month}</td>
                         <td className="py-2 pr-3 text-emerald-400">${m.gross_inflow.toLocaleString()}</td>

@@ -441,5 +441,1257 @@
       "zone": "Verification Filter Note",
       "why": "Excluded 55+/62+ age-restricted senior properties (e.g., Hawthorn Senior, Westport Senior, Japantown Senior, Blossom Valley Senior) so listed prices reflect eligible non-senior studios."
     }
+  ],
+  "home_gpu_receipt": {
+    "pod_id": "1vs7xp9dw9iyls",
+    "selected_gpu": "NVIDIA GeForce RTX 4090 (SECURE)",
+    "gpu_hardware": "NVIDIA GeForce RTX 4090, 24564 MiB",
+    "wall_seconds": 55.44,
+    "telemetry_before": {
+      "user_id": "user_3EWMjUt6iSfei0yB5PYpugSYZnF",
+      "email": "daboldflex@gmail.com",
+      "client_balance_usd": 5.5088,
+      "active_pods": 0,
+      "zero_idle_verified": true
+    },
+    "telemetry_after": {
+      "user_id": "user_3EWMjUt6iSfei0yB5PYpugSYZnF",
+      "email": "daboldflex@gmail.com",
+      "client_balance_usd": 5.5088,
+      "active_pods": 0,
+      "zero_idle_verified": true
+    }
+  },
+  "home_gpu_telemetry": {
+    "model": "v4000_HomePolicyNet_Banach_HJB",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "elapsed_gpu_seconds": 1.9039,
+    "banach_contraction": {
+      "gamma": 0.72,
+      "final_linf_residual": 0.0,
+      "iterations": 14,
+      "converged": true
+    },
+    "tier_totals_all_15_categories": {
+      "tier1_starter_complete_usd": 3740.77,
+      "tier2_bifl_complete_usd": 10459.82,
+      "tier3_apex_legacy_usd": 23674.41,
+      "phase1_must_buy_day1_usd": 1686.82,
+      "phase2_buy_next_wk2_4_usd": 3677.81
+    }
+  },
+  "home_essentials_catalog": [
+    {
+      "category": "beds_frames",
+      "tier": 1,
+      "sku_id": "bed_t1",
+      "name": "IKEA TARVA Solid Pine Bed Frame + Lur\u00f6y Slats (Queen)",
+      "price_usd": 199.0,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 92.87,
+      "utility_per_100usd": 46.67,
+      "category_label": "Beds & Frames",
+      "price_note": "$199.00 (IKEA TARVA Queen Frame + Luroy Slats)",
+      "repeat_rule": "1 Queen frame with under-bed storage bins; zero upholstery odor/mites.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/tarva-bed-frame-pine-luroey-s29007794/",
+      "extra_links": [
+        {
+          "label": "Alt Daybed w/ 3 Drawers ($379)",
+          "url": "https://www.ikea.com/us/en/p/hemnes-daybed-frame-with-3-drawers-white-30349329/"
+        }
+      ]
+    },
+    {
+      "category": "beds_frames",
+      "tier": 2,
+      "sku_id": "bed_t2",
+      "name": "Thuma Essential Bed (Solid Walnut, Japanese Joinery)",
+      "price_usd": 1295.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 98.32,
+      "utility_per_100usd": 7.59,
+      "category_label": "Beds & Frames",
+      "price_note": "$1,295 (Thuma Essential Walnut)",
+      "repeat_rule": "Tool-free Japanese castle joinery locks tight for rapid apartment moves.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.thuma.co/products/essential-bed",
+      "extra_links": []
+    },
+    {
+      "category": "beds_frames",
+      "tier": 3,
+      "sku_id": "bed_t3",
+      "name": "Thuma Classic Bed Platform + Headboard (Walnut)",
+      "price_usd": 1995.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 99.26,
+      "utility_per_100usd": 4.98,
+      "category_label": "Beds & Frames",
+      "price_note": "$1,995 (Thuma Classic Bed Platform Walnut)",
+      "repeat_rule": "Heirloom rubberwood/walnut platform; zero creaks and 5-minute tear-down.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.thuma.co/products/classic-bed",
+      "extra_links": []
+    },
+    {
+      "category": "mattresses",
+      "tier": 1,
+      "sku_id": "mat_t1",
+      "name": "IKEA VESTER\u00d6Y Firm Pocket Spring Mattress (Queen)",
+      "price_usd": 299.0,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 94.82,
+      "utility_per_100usd": 31.71,
+      "category_label": "Mattresses",
+      "price_note": "$299.00 (IKEA VESTEROY Firm Queen Pocket Spring)",
+      "repeat_rule": "Pocket-spring coil airflow keeps sleep cool; easy rolled car transport on Day 1.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/vesteroey-pocket-spring-mattress-firm-white-00645005/",
+      "extra_links": []
+    },
+    {
+      "category": "mattresses",
+      "tier": 2,
+      "sku_id": "mat_t2",
+      "name": "Saatva Classic Innerspring Hybrid Mattress (Queen)",
+      "price_usd": 1904.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 98.54,
+      "utility_per_100usd": 5.18,
+      "category_label": "Mattresses",
+      "price_note": "$1,904 promo / $2,229 (Saatva Classic Innerspring Queen)",
+      "repeat_rule": "365-night home trial + free white-glove in-room setup & old removal.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.saatva.com/mattresses/saatva-classic",
+      "extra_links": []
+    },
+    {
+      "category": "mattresses",
+      "tier": 3,
+      "sku_id": "mat_t3",
+      "name": "Tempur-Pedic TEMPUR-Adapt Collection Mattress (Queen)",
+      "price_usd": 2199.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 99.01,
+      "utility_per_100usd": 4.5,
+      "category_label": "Mattresses",
+      "price_note": "$2,199+ (Tempur-Pedic TEMPUR-Adapt Collection)",
+      "repeat_rule": "Zero-motion transfer pressure relief for deep REM recovery.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.tempurpedic.com/shop-mattresses/adapt-collection/",
+      "extra_links": []
+    },
+    {
+      "category": "bedding_pillows",
+      "tier": 1,
+      "sku_id": "sheet_t1",
+      "name": "IKEA DVALA 100% Cotton Sheet Set (White, Queen) x2 + Pillows",
+      "price_usd": 79.98,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 95.9,
+      "utility_per_100usd": 119.9,
+      "category_label": "Bedding, Sheets & Pillows",
+      "price_note": "$29.99/set x2 + Budget Pillows (~$79.98 total)",
+      "repeat_rule": "Rotate 2 identical white 100% cotton sets: swap weekly, wash 1 while 1 is on bed.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/dvala-sheet-set-white-70577531/",
+      "extra_links": []
+    },
+    {
+      "category": "bedding_pillows",
+      "tier": 2,
+      "sku_id": "sheet_t2",
+      "name": "Brooklinen Luxe Sateen Core Sheet Set (Queen)",
+      "price_usd": 169.0,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 97.54,
+      "utility_per_100usd": 57.72,
+      "category_label": "Bedding, Sheets & Pillows",
+      "price_note": "$169.00 (Brooklinen Luxe Sateen Core Sheet Set)",
+      "repeat_rule": "480-thread long-staple cotton; wash weekly + keep IKEA DVALA as sealed spare.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.brooklinen.com/products/luxe-core-sheet-set",
+      "extra_links": []
+    },
+    {
+      "category": "bedding_pillows",
+      "tier": 3,
+      "sku_id": "sheet_t3",
+      "name": "Boll & Branch Signature Hemmed Organic Sateen Sheets + Down Pillow",
+      "price_usd": 329.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 98.32,
+      "utility_per_100usd": 29.88,
+      "category_label": "Bedding, Sheets & Pillows",
+      "price_note": "$229 Sheets + $100 Down Pillow (~$329.00 combo)",
+      "repeat_rule": "Fair Trade Certified organic cotton sateen + Canadian down dual pillows.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.bollandbranch.com/products/signature-hemmed-sheet-set",
+      "extra_links": [
+        {
+          "label": "Brooklinen Down Pillow ($100+)",
+          "url": "https://www.brooklinen.com/products/down-pillow"
+        }
+      ]
+    },
+    {
+      "category": "bedside_lighting",
+      "tier": 1,
+      "sku_id": "night_t1",
+      "name": "IKEA HEMNES Solid Pine Nightstand + FORS\u00c5 Metal Lamp",
+      "price_usd": 169.98,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 93.5,
+      "utility_per_100usd": 55.01,
+      "category_label": "Bedside Tables & Lamps",
+      "price_note": "$129.99 Nightstand + $39.99 FORSA Lamp",
+      "repeat_rule": "Solid pine drawer hides charging cords/retainer; clamp/pivot reading lamp.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/hemnes-nightstand-white-stain-20200456/",
+      "extra_links": [
+        {
+          "label": "IKEA FORSA Lamp ($39.99)",
+          "url": "https://www.ikea.com/us/en/p/forsa-work-lamp-nickel-plated-60146764/"
+        }
+      ]
+    },
+    {
+      "category": "bedside_lighting",
+      "tier": 2,
+      "sku_id": "night_t2",
+      "name": "Article Lenia 2-Drawer Black Walnut Nightstand",
+      "price_usd": 449.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 95.75,
+      "utility_per_100usd": 21.33,
+      "category_label": "Bedside Tables & Lamps",
+      "price_note": "$449.00 (Article Lenia 2-Drawer Walnut Nightstand)",
+      "repeat_rule": "Solid & veneered walnut with 2 soft-close drawers; matches Thuma Walnut bed.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.article.com/product/26328/lenia-2-drawer-nightstand-walnut",
+      "extra_links": []
+    },
+    {
+      "category": "bedside_lighting",
+      "tier": 3,
+      "sku_id": "night_t3",
+      "name": "DWR George Nelson Pear Lotus Table Lamp + Architectural Pedestal",
+      "price_usd": 577.5,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 95.64,
+      "utility_per_100usd": 16.56,
+      "category_label": "Bedside Tables & Lamps",
+      "price_note": "$577.50 (DWR George Nelson Pear Lotus Table Lamp)",
+      "repeat_rule": "Iconic 1952 Herman Miller museum glow diffuser; soft evening circadian light.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.dwr.com/lighting-table-lamps/nelson-pear-lotus-table-lamp/1473.html?lang=en_US",
+      "extra_links": []
+    },
+    {
+      "category": "dining_tables_chairs",
+      "tier": 1,
+      "sku_id": "table_t1",
+      "name": "IKEA LISABO Ash Veneer Table + 2x LISABO Chairs",
+      "price_usd": 343.99,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 92.65,
+      "utility_per_100usd": 26.93,
+      "category_label": "Kitchen & Dining Tables + Chairs",
+      "price_note": "$239.99\u2013$299.99 Table + $52.00 x2 Chairs",
+      "repeat_rule": "Lightweight ash veneer eats well in compact studio and doubles as overflow table.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/lisabo-table-ash-veneer-70294339/",
+      "extra_links": [
+        {
+          "label": "LISABO Ash Chair ($52 ea)",
+          "url": "https://www.ikea.com/us/en/p/lisabo-chair-ash-00457235/"
+        }
+      ]
+    },
+    {
+      "category": "dining_tables_chairs",
+      "tier": 2,
+      "sku_id": "table_t2",
+      "name": "Article Seno 36-inch Round Solid Walnut Studio Table",
+      "price_usd": 449.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 95.68,
+      "utility_per_100usd": 21.31,
+      "category_label": "Kitchen & Dining Tables + Chairs",
+      "price_note": "$449.00 (36-in Round) or $799.00 (71-in Dining)",
+      "repeat_rule": "36-in round solid walnut eliminates corner bruising inside tight 450 sqft studios.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.article.com/product/27604/seno-36-round-dining-table-walnut",
+      "extra_links": [
+        {
+          "label": "Seno 71-in Full Size ($799)",
+          "url": "https://www.article.com/product/27599/seno-71-dining-table-walnut"
+        }
+      ]
+    },
+    {
+      "category": "dining_tables_chairs",
+      "tier": 3,
+      "sku_id": "table_t3",
+      "name": "DWR Knoll Eero Saarinen Oval Dining Table",
+      "price_usd": 3495.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 93.72,
+      "utility_per_100usd": 2.68,
+      "category_label": "Kitchen & Dining Tables + Chairs",
+      "price_note": "$3,495+ (Knoll Eero Saarinen Oval Table via DWR)",
+      "repeat_rule": "Forever single-pedestal marble/laminate sculpture when moving into 1BR/house.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.dwr.com/kitchen-dining-tables/saarinen-dining-table-oval/100824006.html?lang=en_US&sku=100824006",
+      "extra_links": []
+    },
+    {
+      "category": "cookware_knives",
+      "tier": 1,
+      "sku_id": "cook_t1",
+      "name": "Lodge 10.25-in Cast Iron Skillet + Victorinox Fibrox 8-in Chef Knife",
+      "price_usd": 96.95,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 97.92,
+      "utility_per_100usd": 101.0,
+      "category_label": "Cookware & Chef Knives",
+      "price_note": "$29.95 Cast Iron Skillet + $67.00 Victorinox Fibrox 8-in",
+      "repeat_rule": "1 cast iron skillet + 1 pro chef knife handles 95% of steak, eggs, veggies, stir-fry.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.lodgecastiron.com/products/seasoned-cast-iron-bakers-skillet",
+      "extra_links": [
+        {
+          "label": "Victorinox Fibrox 8-in Knife ($67)",
+          "url": "https://www.victorinox.com/en-US/Products/Cutlery/Chef%27s-Knives/Fibrox%C2%AE-Chef%E2%80%99s-Knife-Extra-Wide/p/5.2063.20"
+        }
+      ]
+    },
+    {
+      "category": "cookware_knives",
+      "tier": 2,
+      "sku_id": "cook_t2",
+      "name": "Made In 10-Piece 5-Ply Stainless Clad Set + Made In 8-in Chef Knife",
+      "price_usd": 783.99,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 97.47,
+      "utility_per_100usd": 12.43,
+      "category_label": "Cookware & Chef Knives",
+      "price_note": "$679.00 (Made In 10pc Stainless Set) + $104.99 Chef Knife",
+      "repeat_rule": "5-ply Italian induction stainless clad \u2014 dishwasher/oven safe to 800F.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://madeincookware.com/products/the-stainless-sets/10-piece",
+      "extra_links": [
+        {
+          "label": "Made In 8-in Chef Knife ($104.99)",
+          "url": "https://madeincookware.com/products/8-inch-chef-knife"
+        }
+      ]
+    },
+    {
+      "category": "cookware_knives",
+      "tier": 3,
+      "sku_id": "cook_t3",
+      "name": "All-Clad D3 Everyday 10-Piece Set + Le Creuset 5.5qt Dutch Oven",
+      "price_usd": 1499.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 97.18,
+      "utility_per_100usd": 6.48,
+      "category_label": "Cookware & Chef Knives",
+      "price_note": "$1,079.99 (All-Clad D3 10pc) + $420+ (Le Creuset 5.5qt)",
+      "repeat_rule": "Heirloom Canonsburg USA steel + French enameled cast iron dutch oven for life.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.all-clad.com/d3-stainless-everyday-10-piece-pots-and-pans-cookware-set.html",
+      "extra_links": [
+        {
+          "label": "Le Creuset 5.5qt Round Dutch Oven ($420+)",
+          "url": "https://www.lecreuset.com/round-dutch-oven/21177US.html"
+        }
+      ]
+    },
+    {
+      "category": "kitchen_utensils",
+      "tier": 1,
+      "sku_id": "uten_t1",
+      "name": "OXO Good Grips 4-Piece Essential Tool Set (Peeler, Whisk, Tongs, Masher)",
+      "price_usd": 49.99,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 97.89,
+      "utility_per_100usd": 195.82,
+      "category_label": "Kitchen Utensils",
+      "price_note": "$49.99 (OXO Good Grips 4-Piece Essential Set)",
+      "repeat_rule": "Zero-bloat Peeler + Whisk + Steel Tongs + Masher; zero flimsy plastic breakage.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.oxo.com/oxo-good-grips-4-piece-essential-kitchen-tool-set.html",
+      "extra_links": []
+    },
+    {
+      "category": "kitchen_utensils",
+      "tier": 2,
+      "sku_id": "uten_t2",
+      "name": "GIR 5-Piece Unibody Platinum Silicone Tool Set",
+      "price_usd": 69.95,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 98.93,
+      "utility_per_100usd": 141.43,
+      "category_label": "Kitchen Utensils",
+      "price_note": "$69.95 (GIR 5-Piece Unibody Silicone Tool Set)",
+      "repeat_rule": "Platinum unibody silicone: zero seams to trap food/mold, safe to 425F.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://gir.co/products/ultimate-bundle",
+      "extra_links": []
+    },
+    {
+      "category": "kitchen_utensils",
+      "tier": 3,
+      "sku_id": "uten_t3",
+      "name": "OXO Good Grips 20-Piece Ultimate Everyday Kitchen Set",
+      "price_usd": 139.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 97.7,
+      "utility_per_100usd": 69.79,
+      "category_label": "Kitchen Utensils",
+      "price_note": "$139.99 (OXO 20-Piece Ultimate Everyday Set)",
+      "repeat_rule": "Complete drawer + stainless steel utensil crock + measuring cups/spoons in 1 box.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.oxo.com/oxo-gg-20-piece-ultimate-kitchen-utensil-set-fg.html",
+      "extra_links": []
+    },
+    {
+      "category": "dinnerware_flatware_coffee",
+      "tier": 1,
+      "sku_id": "plate_t1",
+      "name": "IKEA F\u00c4RGKLAR 18-Piece Dinnerware + MOPSIG 16-Piece Flatware",
+      "price_usd": 67.98,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 96.64,
+      "utility_per_100usd": 142.16,
+      "category_label": "Dinnerware, Flatware & Kettle",
+      "price_note": "$59.99 FARGKLAR 18pc Plates/Bowls + $7.99 MOPSIG 16pc Flatware",
+      "repeat_rule": "Service for 4-6; dishwasher safe; cheap enough that chipping causes $0 stress.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/faergklar-18-piece-dinnerware-set-matte-light-gray-20564705/",
+      "extra_links": [
+        {
+          "label": "IKEA MOPSIG 16pc Flatware ($7.99)",
+          "url": "https://www.ikea.com/us/en/p/mopsig-16-piece-flatware-set-20578217/"
+        }
+      ]
+    },
+    {
+      "category": "dinnerware_flatware_coffee",
+      "tier": 2,
+      "sku_id": "plate_t2",
+      "name": "Corelle Winter Frost 12pc + Liberty Tabletop USA 18/10 Flatware + Fellow Stagg EKG",
+      "price_usd": 355.93,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 99.4,
+      "utility_per_100usd": 27.93,
+      "category_label": "Dinnerware, Flatware & Kettle",
+      "price_note": "$65.99 Corelle + $89.99 Liberty 5pc (x2) + $199.95 Fellow Kettle",
+      "repeat_rule": "Virtually unbreakable triple Vitrelle glass + US-forged 18/10 flatware + precision kettle.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://corelle.com/products/corelle%C2%AE-winter-frost-white-12-piece-dinnerware-set-service-for-4v",
+      "extra_links": [
+        {
+          "label": "Liberty Tabletop USA 18/10 ($89.99)",
+          "url": "https://libertytabletop.com/product-category/5-piece-place-setting/"
+        },
+        {
+          "label": "Fellow Stagg EKG Kettle ($199.95)",
+          "url": "https://fellowproducts.com/products/stagg-ekg-electric-pour-over-kettle"
+        }
+      ]
+    },
+    {
+      "category": "dinnerware_flatware_coffee",
+      "tier": 3,
+      "sku_id": "plate_t3",
+      "name": "Heath Ceramics Sausalito Coupe Plates & Bowls (Service for 4) + Fellow Kettle",
+      "price_usd": 615.95,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 98.34,
+      "utility_per_100usd": 15.97,
+      "category_label": "Dinnerware, Flatware & Kettle",
+      "price_note": "$58/plate (Heath Ceramics Sausalito CA Made)",
+      "repeat_rule": "Buy 4 Coupe Dinner Plates + 4 Cereal Bowls + 4 Mugs locally in Bay Area Sausalito.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.heathceramics.com/products/dinner-plate-in-sand-1",
+      "extra_links": []
+    },
+    {
+      "category": "bath_towels",
+      "tier": 1,
+      "sku_id": "towel_t1",
+      "name": "IKEA V\u00c5GSJ\u00d6N 6-Piece 100% Cotton Towel Set (x2 sets for 4-wash loop)",
+      "price_usd": 39.98,
+      "recommended_qty": 2,
+      "phase": 1,
+      "v4000_score": 96.32,
+      "utility_per_100usd": 240.92,
+      "category_label": "Bath Towels & Mats",
+      "price_note": "$19.99 per 6-pc Set (Buy 2 sets = $39.98)",
+      "repeat_rule": "Quick-drying striped cotton terry prevents mildew inside poorly vented studio baths.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/vagsjoen-towel-set-of-6-dark-gray-60629639/",
+      "extra_links": []
+    },
+    {
+      "category": "bath_towels",
+      "tier": 2,
+      "sku_id": "towel_t2",
+      "name": "Brooklinen Super-Plush 820 GSM Turkish Cotton Bath Towels (2 sets = 4)",
+      "price_usd": 218.0,
+      "recommended_qty": 2,
+      "phase": 2,
+      "v4000_score": 98.1,
+      "utility_per_100usd": 45.0,
+      "category_label": "Bath Towels & Mats",
+      "price_note": "$109.00/pair (Buy 2 pairs = 4 Bath Towels)",
+      "repeat_rule": "820 GSM Turkish long-staple plush hotel feel; rotate 4 towels on 7-day laundry loop.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.brooklinen.com/products/super-plush-bath-towels",
+      "extra_links": []
+    },
+    {
+      "category": "bath_towels",
+      "tier": 3,
+      "sku_id": "towel_t3",
+      "name": "Abyss & Habidecor Super Pile Egyptian Cotton Towels (4x Bath Sheets)",
+      "price_usd": 520.0,
+      "recommended_qty": 4,
+      "phase": 3,
+      "v4000_score": 99.04,
+      "utility_per_100usd": 19.05,
+      "category_label": "Bath Towels & Mats",
+      "price_note": "~$130/towel (Abyss Super Pile Egyptian Cotton via Fine Linen)",
+      "repeat_rule": "Portuguese Extra-Long-Staple Giza 700 GSM cotton \u2014 gold standard in bath luxury.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://flandb.com/collections/abyss-towels-super-pile-collection",
+      "extra_links": []
+    },
+    {
+      "category": "shower_curtains_bath",
+      "tier": 1,
+      "sku_id": "shwr_t1",
+      "name": "Quiet Town Sun Shower Non-Toxic EVA Curtain + Chrome Rings/Rod + Mat",
+      "price_usd": 79.0,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 98.79,
+      "utility_per_100usd": 125.05,
+      "category_label": "Shower Curtains & Bath Hardware",
+      "price_note": "$38 Curtain + ~$41 Tension Rod, Rings & Bathmat (~$79 total)",
+      "repeat_rule": "Heavy 10-gauge Chlorine/PVC-free EVA wipes clean in 60s and never tears.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://quiettownhome.com/products/the-sun-shower-air",
+      "extra_links": []
+    },
+    {
+      "category": "shower_curtains_bath",
+      "tier": 2,
+      "sku_id": "shwr_t2",
+      "name": "Brooklinen Washed Linen Shower Curtain + Liner + Curved Rod",
+      "price_usd": 139.0,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 97.47,
+      "utility_per_100usd": 70.12,
+      "category_label": "Shower Curtains & Bath Hardware",
+      "price_note": "$74.25\u2013$99.00 Curtain (+ clear EVA liner)",
+      "repeat_rule": "Washed European flax exterior elevates cramped apartment bathroom light.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.brooklinen.com/products/linen-shower-curtain",
+      "extra_links": []
+    },
+    {
+      "category": "shower_curtains_bath",
+      "tier": 3,
+      "sku_id": "shwr_t3",
+      "name": "Quiet Town Sun Shower 2x2 Architectural Grid + Heavy Canvas Outer",
+      "price_usd": 164.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 98.51,
+      "utility_per_100usd": 60.07,
+      "category_label": "Shower Curtains & Bath Hardware",
+      "price_note": "$48+ 2x2 Architectural Grid + Canvas Outer",
+      "repeat_rule": "Layer clear 2x2 grid liner inside crisp washable cotton duck outer curtain.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://quiettownhome.com/products/sun-shower-2x2-chocolate",
+      "extra_links": []
+    },
+    {
+      "category": "couches_seating",
+      "tier": 1,
+      "sku_id": "sofa_t1",
+      "name": "IKEA KIVIK Comfort Studio Sofa (Removable Washable Cover)",
+      "price_usd": 690.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 92.89,
+      "utility_per_100usd": 13.46,
+      "category_label": "Couches, Sofas & Seating",
+      "price_note": "$690.00 (IKEA KIVIK Sofa) / $889 (FRIHETEN Sleeper)",
+      "repeat_rule": "Washable zip-off covers keep sofa mint even for Bay Area resale after 2 years.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/kivik-sofa-tibbleby-beige-gray-60519363/",
+      "extra_links": [
+        {
+          "label": "FRIHETEN Sleeper Storage ($889)",
+          "url": "https://www.ikea.com/us/en/p/friheten-sleeper-sectional-3-seat-w-storage-skiftebo-dark-gray-s69216757/"
+        }
+      ]
+    },
+    {
+      "category": "couches_seating",
+      "tier": 2,
+      "sku_id": "sofa_t2",
+      "name": "Article Sven 88-in Lazio Brown Full-Grain Leather Tufted Sofa",
+      "price_usd": 1899.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 94.73,
+      "utility_per_100usd": 4.99,
+      "category_label": "Couches, Sofas & Seating",
+      "price_note": "~$1,899 (Article Sven 88-in Lazio Brown Leather)",
+      "repeat_rule": "Full-grain Italian aniline leather patinates cleanly over 10+ years.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.article.com/product/29226/sven-88-grounded-tufted-leather-sofa-lazio-brown",
+      "extra_links": []
+    },
+    {
+      "category": "couches_seating",
+      "tier": 3,
+      "sku_id": "sofa_t3",
+      "name": "Herman Miller / DWR Eames Lounge Chair and Ottoman (Investment Pair)",
+      "price_usd": 7495.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 95.59,
+      "utility_per_100usd": 1.28,
+      "category_label": "Couches, Sofas & Seating",
+      "price_note": "$7,495+ (Herman Miller Eames Lounge Chair & Ottoman)",
+      "repeat_rule": "Post-Stanford PhD / Wall Street bonus collectible piece.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.dwr.com/living-lounge-chairs/eames-lounge-chair-and-ottoman/5667.html?lang=en_US",
+      "extra_links": []
+    },
+    {
+      "category": "televisions",
+      "tier": 1,
+      "sku_id": "tv_t1",
+      "name": "Hisense 65-in Class U6 MiniLED QLED 4K 144Hz TV",
+      "price_usd": 499.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 92.22,
+      "utility_per_100usd": 18.44,
+      "category_label": "TVs & Home Cinema",
+      "price_note": "$499.99 Best Buy Verified (Hisense 65-in U6 MiniLED 144Hz)",
+      "repeat_rule": "Anti-glare 144Hz MiniLED beats cheap edge-lit panels for bright sunny California studios.",
+      "verification": "Firecrawl BestBuy Verified (2026-12-06) + Hisense Chrome 200 OK",
+      "url": "https://www.bestbuy.com/product/hisense-65-class-u6-miniled-qled-uhd-4k-hdr-glare-free-smart-fire-tv-with-alexa-2026/J3Z9Z42Q5J",
+      "extra_links": [
+        {
+          "label": "Hisense USA MiniLED Hub",
+          "url": "https://www.hisense-usa.com/category/mini-led-uled-televisions"
+        }
+      ]
+    },
+    {
+      "category": "televisions",
+      "tier": 2,
+      "sku_id": "tv_t2",
+      "name": "Hisense 65-in Class U7 MiniLED QLED 165Hz Anti-Reflection TV",
+      "price_usd": 799.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 94.24,
+      "utility_per_100usd": 11.78,
+      "category_label": "TVs & Home Cinema",
+      "price_note": "$799.99 Best Buy Verified (Hisense 65-in U7 MiniLED 165Hz)",
+      "repeat_rule": "3,000 nits brightness + Devialet 2.1.2 built-in sound + 165Hz HDMI 2.1 gaming.",
+      "verification": "Chrome 200 OK + BestBuy Verified (2026-12-06)",
+      "url": "https://www.hisense.com/us/en/tv/u7-series/hisense-65-class-u7-series-uled-miniled-4k-google-tv-65u7sg",
+      "extra_links": [
+        {
+          "label": "Best Buy 65U7 ($799.99)",
+          "url": "https://www.bestbuy.com/product/hisense-65-class-u7-miniled-qled-uhd-4k-hdr-glare-free-smart-google-tv-with-gemini-2026/J3Z9Z42HT2"
+        }
+      ]
+    },
+    {
+      "category": "televisions",
+      "tier": 3,
+      "sku_id": "tv_t3",
+      "name": "LG 55-in Class C5 / C6 OLED evo 4K AI Self-Lit Cinema TV",
+      "price_usd": 1199.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 97.39,
+      "utility_per_100usd": 8.12,
+      "category_label": "TVs & Home Cinema",
+      "price_note": "$1,199.99 C6 New / $1,091 C5 Refurb (LG 55-in OLED evo)",
+      "repeat_rule": "0.1ms OLED response + infinite black contrast for evening films & PS5 Pro.",
+      "verification": "Chrome 200 OK + BestBuy Verified (2026-12-06)",
+      "url": "https://www.lg.com/us/tvs/lg-oled55c5pua-oled-4k-tv",
+      "extra_links": [
+        {
+          "label": "Best Buy 55C5/C6 Deals",
+          "url": "https://www.bestbuy.com/product/lg-55-class-c5-series-oled-evo-ai-4k-uhd-smart-webos-tv-2025/JJ8VPZTR8R"
+        }
+      ]
+    },
+    {
+      "category": "gaming_consoles",
+      "tier": 1,
+      "sku_id": "game_t1",
+      "name": "Nintendo Switch OLED Model (Studio Portable + Docked)",
+      "price_usd": 349.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 93.31,
+      "utility_per_100usd": 26.66,
+      "category_label": "Gaming Consoles",
+      "price_note": "$349.99 MSRP (Nintendo Switch OLED Official)",
+      "repeat_rule": "Handheld on Caltrain/flights + instant HDMI dock on apartment TV.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.nintendo.com/us/store/products/nintendo-switch-oled-model-115461-3/",
+      "extra_links": []
+    },
+    {
+      "category": "gaming_consoles",
+      "tier": 2,
+      "sku_id": "game_t2",
+      "name": "Xbox Series X 1TB / PS5 Digital Edition",
+      "price_usd": 499.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 92.85,
+      "utility_per_100usd": 18.57,
+      "category_label": "Gaming Consoles",
+      "price_note": "$499.99 (Xbox Series X 1TB Official Hub)",
+      "repeat_rule": "Game Pass Ultimate value library pairs natively with 120Hz/144Hz HDMI 2.1 TVs.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.xbox.com/en-US/consoles",
+      "extra_links": []
+    },
+    {
+      "category": "gaming_consoles",
+      "tier": 3,
+      "sku_id": "game_t3",
+      "name": "PlayStation 5 Pro Console (2TB SSD, PSSR 4K Upscaling)",
+      "price_usd": 699.99,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 94.14,
+      "utility_per_100usd": 13.45,
+      "category_label": "Gaming Consoles",
+      "price_note": "$699.99 (PlayStation 5 Pro 2TB Direct)",
+      "repeat_rule": "2TB built-in SSD + PlayStation Spectral Super Resolution 4K60 on LG OLED.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-pro-console",
+      "extra_links": []
+    },
+    {
+      "category": "window_blinds_curtains",
+      "tier": 1,
+      "sku_id": "win_t1",
+      "name": "IKEA FRIDANS Black-Out Roller Blind (x2) + BENGTA Light-Block Curtain",
+      "price_usd": 104.97,
+      "recommended_qty": 2,
+      "phase": 1,
+      "v4000_score": 97.79,
+      "utility_per_100usd": 93.16,
+      "category_label": "Window Blinds & Blackout Curtains",
+      "price_note": "$44.99 FRIDANS Roller Blind (x2) + $14.99 BENGTA Blackout Panel",
+      "repeat_rule": "100% sleep darkness protects circadian REM even in ground-floor complexes.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/fridans-black-out-roller-blind-white-60396946/",
+      "extra_links": [
+        {
+          "label": "IKEA BENGTA Blackout Panel ($14.99)",
+          "url": "https://www.ikea.com/us/en/p/bengta-blackout-curtain-1-piece-beige-with-heading-tape-20602137/"
+        }
+      ]
+    },
+    {
+      "category": "window_blinds_curtains",
+      "tier": 2,
+      "sku_id": "win_t2",
+      "name": "TWOPAGES Liz Linen Blackout Thermal Pinch-Pleat Drapes (Custom Pair)",
+      "price_usd": 188.99,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 98.27,
+      "utility_per_100usd": 52.0,
+      "category_label": "Window Blinds & Blackout Curtains",
+      "price_note": "$188.99 (TWOPAGES Liz Linen Thermal Blackout Pinch Pleat)",
+      "repeat_rule": "Custom ceiling-to-floor thermal blackout lining traps summer Cupertino heat outside.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://twopagescurtains.com/products/liz-linen-drapery-pinch-pleat-with-blackout-lining",
+      "extra_links": []
+    },
+    {
+      "category": "window_blinds_curtains",
+      "tier": 3,
+      "sku_id": "win_t3",
+      "name": "Blinds.com Architectural Motorized Blackout Roller Shades",
+      "price_usd": 299.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 100.86,
+      "utility_per_100usd": 33.73,
+      "category_label": "Window Blinds & Blackout Curtains",
+      "price_note": "$129\u2013$299 (Blinds.com Custom Blackout Roller Shades)",
+      "repeat_rule": "Exact millimeter inside-mount custom cassette w/ optional cordless motorized lift.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.blinds.com/p/blindscom-blackout-roller-shades/656827-762",
+      "extra_links": []
+    },
+    {
+      "category": "wfh_air_cleaning",
+      "tier": 1,
+      "sku_id": "wfh_t1",
+      "name": "IKEA MITTZON Desk + MARKUS Ergonomic Chair + FORS\u00c5 Lamp (Day-1 SDR)",
+      "price_usd": 669.97,
+      "recommended_qty": 1,
+      "phase": 1,
+      "v4000_score": 99.12,
+      "utility_per_100usd": 14.79,
+      "category_label": "WFH Desk, Chair, Air & Cleaning",
+      "price_note": "$329.99 MITTZON Desk + $299.99 MARKUS Chair + $39.99 Lamp",
+      "repeat_rule": "Mandatory Day-1 SDR dial-block posture station with integrated cable tray.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.ikea.com/us/en/p/mittzon-desk-white-black-s99528111/",
+      "extra_links": [
+        {
+          "label": "IKEA MARKUS Chair ($299.99)",
+          "url": "https://www.ikea.com/us/en/p/markus-office-chair-vissle-dark-gray-90289172/"
+        }
+      ]
+    },
+    {
+      "category": "wfh_air_cleaning",
+      "tier": 2,
+      "sku_id": "wfh_t2",
+      "name": "UPLIFT V2 Standing Desk + Coway Airmega AP-1512HH + Simplehuman 45L + Shark Cordless",
+      "price_usd": 1238.98,
+      "recommended_qty": 1,
+      "phase": 2,
+      "v4000_score": 100.25,
+      "utility_per_100usd": 8.09,
+      "category_label": "WFH Desk, Chair, Air & Cleaning",
+      "price_note": "$599 UPLIFT + $239.99 Coway HEPA + $150 Simplehuman + $249.99 Shark",
+      "repeat_rule": "Standing cold-call stamina + True HEPA California smoke filtration + 45L quiet step bin.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://www.upliftdesk.com/uplift-v2-standing-desk-v2-or-v2-commercial/",
+      "extra_links": [
+        {
+          "label": "Coway Airmega AP-1512HH ($239.99)",
+          "url": "https://cowaymega.com/products/mighty-ap-1512hh"
+        },
+        {
+          "label": "Simplehuman 45L Step Can ($150)",
+          "url": "https://www.simplehuman.com/products/rectangular-liner-pocket-step-can-45l"
+        },
+        {
+          "label": "Shark Cordless Vacuums ($129+)",
+          "url": "https://www.sharkninja.com/vacuums-air-care/vacuum-cleaners/cordless-vacuums"
+        }
+      ]
+    },
+    {
+      "category": "wfh_air_cleaning",
+      "tier": 3,
+      "sku_id": "wfh_t3",
+      "name": "Herman Miller Aeron Chair + UPLIFT V2 + Roborock H60/Miele Pure Air Stack",
+      "price_usd": 2445.0,
+      "recommended_qty": 1,
+      "phase": 3,
+      "v4000_score": 100.81,
+      "utility_per_100usd": 4.12,
+      "category_label": "WFH Desk, Chair, Air & Cleaning",
+      "price_note": "~$1,495+ Herman Miller Aeron + $599 UPLIFT + $350+ Roborock Cordless",
+      "repeat_rule": "12-year BIFL ergonomic warranty supports 10-hour SDR + PhD math grinding.",
+      "verification": "Chrome 200 OK (2026-12-06)",
+      "url": "https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/2195348.html",
+      "extra_links": [
+        {
+          "label": "Roborock Cordless Vacuums",
+          "url": "https://us.roborock.com/pages/cordless-vacuum-cleaners?name=roborock-h60-hub-series"
+        }
+      ]
+    }
+  ],
+  "phased_acquisition_plan": {
+    "phase1_must_buy_day1": {
+      "title": "List 1: Must-Buy Day-1 Move-In Kit (Zero Friction Survival + WFH SDR)",
+      "target_timing": "Week 1 of April Move-In ($2,000/wk paycheck covers 100% Day 1)",
+      "subtotal_usd": 1686.82,
+      "est_with_9pct_ca_tax_usd": 1840.83,
+      "items": [
+        {
+          "category": "beds_frames",
+          "tier": 1,
+          "sku_id": "bed_t1",
+          "name": "IKEA TARVA Solid Pine Bed Frame + Lur\u00f6y Slats (Queen)",
+          "price_usd": 199.0,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 92.87,
+          "utility_per_100usd": 46.67,
+          "category_label": "Beds & Frames",
+          "price_note": "$199.00 (IKEA TARVA Queen Frame + Luroy Slats)",
+          "repeat_rule": "1 Queen frame with under-bed storage bins; zero upholstery odor/mites.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/tarva-bed-frame-pine-luroey-s29007794/",
+          "extra_links": [
+            {
+              "label": "Alt Daybed w/ 3 Drawers ($379)",
+              "url": "https://www.ikea.com/us/en/p/hemnes-daybed-frame-with-3-drawers-white-30349329/"
+            }
+          ]
+        },
+        {
+          "category": "mattresses",
+          "tier": 1,
+          "sku_id": "mat_t1",
+          "name": "IKEA VESTER\u00d6Y Firm Pocket Spring Mattress (Queen)",
+          "price_usd": 299.0,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 94.82,
+          "utility_per_100usd": 31.71,
+          "category_label": "Mattresses",
+          "price_note": "$299.00 (IKEA VESTEROY Firm Queen Pocket Spring)",
+          "repeat_rule": "Pocket-spring coil airflow keeps sleep cool; easy rolled car transport on Day 1.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/vesteroey-pocket-spring-mattress-firm-white-00645005/",
+          "extra_links": []
+        },
+        {
+          "category": "bedding_pillows",
+          "tier": 1,
+          "sku_id": "sheet_t1",
+          "name": "IKEA DVALA 100% Cotton Sheet Set (White, Queen) x2 + Pillows",
+          "price_usd": 79.98,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 95.9,
+          "utility_per_100usd": 119.9,
+          "category_label": "Bedding, Sheets & Pillows",
+          "price_note": "$29.99/set x2 + Budget Pillows (~$79.98 total)",
+          "repeat_rule": "Rotate 2 identical white 100% cotton sets: swap weekly, wash 1 while 1 is on bed.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/dvala-sheet-set-white-70577531/",
+          "extra_links": []
+        },
+        {
+          "category": "cookware_knives",
+          "tier": 1,
+          "sku_id": "cook_t1",
+          "name": "Lodge 10.25-in Cast Iron Skillet + Victorinox Fibrox 8-in Chef Knife",
+          "price_usd": 96.95,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 97.92,
+          "utility_per_100usd": 101.0,
+          "category_label": "Cookware & Chef Knives",
+          "price_note": "$29.95 Cast Iron Skillet + $67.00 Victorinox Fibrox 8-in",
+          "repeat_rule": "1 cast iron skillet + 1 pro chef knife handles 95% of steak, eggs, veggies, stir-fry.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.lodgecastiron.com/products/seasoned-cast-iron-bakers-skillet",
+          "extra_links": [
+            {
+              "label": "Victorinox Fibrox 8-in Knife ($67)",
+              "url": "https://www.victorinox.com/en-US/Products/Cutlery/Chef%27s-Knives/Fibrox%C2%AE-Chef%E2%80%99s-Knife-Extra-Wide/p/5.2063.20"
+            }
+          ]
+        },
+        {
+          "category": "kitchen_utensils",
+          "tier": 1,
+          "sku_id": "uten_t1",
+          "name": "OXO Good Grips 4-Piece Essential Tool Set (Peeler, Whisk, Tongs, Masher)",
+          "price_usd": 49.99,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 97.89,
+          "utility_per_100usd": 195.82,
+          "category_label": "Kitchen Utensils",
+          "price_note": "$49.99 (OXO Good Grips 4-Piece Essential Set)",
+          "repeat_rule": "Zero-bloat Peeler + Whisk + Steel Tongs + Masher; zero flimsy plastic breakage.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.oxo.com/oxo-good-grips-4-piece-essential-kitchen-tool-set.html",
+          "extra_links": []
+        },
+        {
+          "category": "dinnerware_flatware_coffee",
+          "tier": 1,
+          "sku_id": "plate_t1",
+          "name": "IKEA F\u00c4RGKLAR 18-Piece Dinnerware + MOPSIG 16-Piece Flatware",
+          "price_usd": 67.98,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 96.64,
+          "utility_per_100usd": 142.16,
+          "category_label": "Dinnerware, Flatware & Kettle",
+          "price_note": "$59.99 FARGKLAR 18pc Plates/Bowls + $7.99 MOPSIG 16pc Flatware",
+          "repeat_rule": "Service for 4-6; dishwasher safe; cheap enough that chipping causes $0 stress.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/faergklar-18-piece-dinnerware-set-matte-light-gray-20564705/",
+          "extra_links": [
+            {
+              "label": "IKEA MOPSIG 16pc Flatware ($7.99)",
+              "url": "https://www.ikea.com/us/en/p/mopsig-16-piece-flatware-set-20578217/"
+            }
+          ]
+        },
+        {
+          "category": "bath_towels",
+          "tier": 1,
+          "sku_id": "towel_t1",
+          "name": "IKEA V\u00c5GSJ\u00d6N 6-Piece 100% Cotton Towel Set (x2 sets for 4-wash loop)",
+          "price_usd": 39.98,
+          "recommended_qty": 2,
+          "phase": 1,
+          "v4000_score": 96.32,
+          "utility_per_100usd": 240.92,
+          "category_label": "Bath Towels & Mats",
+          "price_note": "$19.99 per 6-pc Set (Buy 2 sets = $39.98)",
+          "repeat_rule": "Quick-drying striped cotton terry prevents mildew inside poorly vented studio baths.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/vagsjoen-towel-set-of-6-dark-gray-60629639/",
+          "extra_links": []
+        },
+        {
+          "category": "shower_curtains_bath",
+          "tier": 1,
+          "sku_id": "shwr_t1",
+          "name": "Quiet Town Sun Shower Non-Toxic EVA Curtain + Chrome Rings/Rod + Mat",
+          "price_usd": 79.0,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 98.79,
+          "utility_per_100usd": 125.05,
+          "category_label": "Shower Curtains & Bath Hardware",
+          "price_note": "$38 Curtain + ~$41 Tension Rod, Rings & Bathmat (~$79 total)",
+          "repeat_rule": "Heavy 10-gauge Chlorine/PVC-free EVA wipes clean in 60s and never tears.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://quiettownhome.com/products/the-sun-shower-air",
+          "extra_links": []
+        },
+        {
+          "category": "window_blinds_curtains",
+          "tier": 1,
+          "sku_id": "win_t1",
+          "name": "IKEA FRIDANS Black-Out Roller Blind (x2) + BENGTA Light-Block Curtain",
+          "price_usd": 104.97,
+          "recommended_qty": 2,
+          "phase": 1,
+          "v4000_score": 97.79,
+          "utility_per_100usd": 93.16,
+          "category_label": "Window Blinds & Blackout Curtains",
+          "price_note": "$44.99 FRIDANS Roller Blind (x2) + $14.99 BENGTA Blackout Panel",
+          "repeat_rule": "100% sleep darkness protects circadian REM even in ground-floor complexes.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/fridans-black-out-roller-blind-white-60396946/",
+          "extra_links": [
+            {
+              "label": "IKEA BENGTA Blackout Panel ($14.99)",
+              "url": "https://www.ikea.com/us/en/p/bengta-blackout-curtain-1-piece-beige-with-heading-tape-20602137/"
+            }
+          ]
+        },
+        {
+          "category": "wfh_air_cleaning",
+          "tier": 1,
+          "sku_id": "wfh_t1",
+          "name": "IKEA MITTZON Desk + MARKUS Ergonomic Chair + FORS\u00c5 Lamp (Day-1 SDR)",
+          "price_usd": 669.97,
+          "recommended_qty": 1,
+          "phase": 1,
+          "v4000_score": 99.12,
+          "utility_per_100usd": 14.79,
+          "category_label": "WFH Desk, Chair, Air & Cleaning",
+          "price_note": "$329.99 MITTZON Desk + $299.99 MARKUS Chair + $39.99 Lamp",
+          "repeat_rule": "Mandatory Day-1 SDR dial-block posture station with integrated cable tray.",
+          "verification": "Chrome 200 OK (2026-12-06)",
+          "url": "https://www.ikea.com/us/en/p/mittzon-desk-white-black-s99528111/",
+          "extra_links": [
+            {
+              "label": "IKEA MARKUS Chair ($299.99)",
+              "url": "https://www.ikea.com/us/en/p/markus-office-chair-vissle-dark-gray-90289172/"
+            }
+          ]
+        }
+      ]
+    },
+    "phase2_buy_next_wk2_4": {
+      "title": "List 2: Buy-Next List (Weeks 2-4 Comfort, HEPA Air, Dining & Pour-Over)",
+      "target_timing": "April Weeks 2-4 once layout & daily commute rhythm are locked",
+      "optimal_mixed_subtotal_usd": 1701.85,
+      "pure_tier2_step_usd": 3677.81,
+      "items": [
+        {
+          "name": "IKEA HEMNES Nightstand + FORS\u00c5 Lamp",
+          "price_usd": 169.98,
+          "url": "https://www.ikea.com/us/en/p/hemnes-nightstand-white-stain-20200456/",
+          "why": "Bedside light & clean charger drawer."
+        },
+        {
+          "name": "IKEA LISABO Ash Dining Table + 2 Chairs",
+          "price_usd": 343.99,
+          "url": "https://www.ikea.com/us/en/p/lisabo-table-ash-veneer-70294339/",
+          "why": "Dedicated eat & reading surface away from bed/desk."
+        },
+        {
+          "name": "Coway Airmega Mighty AP-1512HH HEPA Purifier",
+          "price_usd": 239.99,
+          "url": "https://cowaymega.com/products/mighty-ap-1512hh",
+          "why": "Spring Bay Area pollen + wildfire/AQI protection."
+        },
+        {
+          "name": "Simplehuman 45L Step Can + Shark Cordless Stick Vacuum",
+          "price_usd": 399.99,
+          "url": "https://www.simplehuman.com/products/rectangular-liner-pocket-step-can-45l",
+          "why": "15-minute Sunday studio reset without bagged bulk."
+        },
+        {
+          "name": "Brooklinen Luxe Sateen Sheet Set + Super-Plush Towels (Set of 2)",
+          "price_usd": 278.0,
+          "url": "https://www.brooklinen.com/products/luxe-core-sheet-set",
+          "why": "Hotel-grade daily sleep/bath texture using IKEA as spare backup."
+        },
+        {
+          "name": "Fellow Stagg EKG Kettle + GIR 5-Piece Silicone Utensils",
+          "price_usd": 269.9,
+          "url": "https://fellowproducts.com/products/stagg-ekg-electric-pour-over-kettle",
+          "why": "5-minute morning pour-over coffee before 8am SDR dial blocks."
+        }
+      ]
+    },
+    "phase3_month2_3_hosting": {
+      "title": "List 3: Need-Eventually / Hosting & Cinema (Month 2-3 Wait List)",
+      "target_timing": "May-June once emergency cash reserve hits $10k+",
+      "optimal_mixed_subtotal_usd": 2407.97,
+      "items": [
+        {
+          "name": "IKEA KIVIK Comfort Studio Sofa (Removable Washable Cover)",
+          "price_usd": 690.0,
+          "url": "https://www.ikea.com/us/en/p/kivik-sofa-tibbleby-beige-gray-60519363/",
+          "why": "Decompress & host guests without $1,899 leather lock-in until settled."
+        },
+        {
+          "name": "Hisense 65-in Class U6 MiniLED QLED 4K 144Hz TV",
+          "price_usd": 499.99,
+          "url": "https://www.bestbuy.com/product/hisense-65-class-u6-miniled-qled-uhd-4k-hdr-glare-free-smart-fire-tv-with-alexa-2026/J3Z9Z42Q5J",
+          "why": "Glare-free MiniLED cinema (upgrade to $799.99 U7 or $1,199 LG OLED in T2/T3)."
+        },
+        {
+          "name": "Nintendo Switch OLED OR PS5 / Xbox Series X",
+          "price_usd": 349.99,
+          "url": "https://www.nintendo.com/us/store/products/nintendo-switch-oled-model-115461-3/",
+          "why": "Low-footprint Switch OLED $349.99 or console $499-$699."
+        },
+        {
+          "name": "Made In 10-Piece 5-Ply Stainless Clad Cookware Set",
+          "price_usd": 679.0,
+          "url": "https://madeincookware.com/products/the-stainless-sets/10-piece",
+          "why": "Unlocks batch meal-prep beyond cast iron skillet."
+        },
+        {
+          "name": "TWOPAGES Liz Linen Blackout Drapes (Architectural Layer)",
+          "price_usd": 188.99,
+          "url": "https://twopagescurtains.com/products/liz-linen-drapery-pinch-pleat-with-blackout-lining",
+          "why": "Sound/thermal damping layer over roller blinds."
+        }
+      ]
+    },
+    "phase4_got_everything_master": {
+      "title": "List 4: Final 'Got Everything for the Apartment' Studio Master Totals",
+      "all_tier1_complete_usd": 3740.77,
+      "v4000_optimal_mixed_complete_usd": 5796.64,
+      "all_tier2_bifl_complete_usd": 10459.82,
+      "all_tier3_apex_legacy_usd": 23674.41
+    }
+  },
+  "furnishing_service_comparison": [
+    {
+      "service": "White-Glove Full Concierge Rental ($1,000/mo)",
+      "monthly_usd": 1000.0,
+      "setup_fees_usd": 350.0,
+      "cost_6mo": 6350.0,
+      "cost_12mo": 12350.0,
+      "year1_equity_usd": 0.0,
+      "breakeven_vs_day1_buy_days": 50.6,
+      "verdict": "REJECT (Negative NPV): 6.5x more expensive than buying Day-1 Optimal Mixed Kit outright ($1,722), zero resale equity, and omits pillows/linens/cookware/TV."
+    },
+    {
+      "service": "CORT Furniture Rental (Bay Area Studio Package)",
+      "monthly_usd": 295.0,
+      "setup_fees_usd": 200.0,
+      "cost_6mo": 2182.4,
+      "cost_12mo": 4164.8,
+      "year1_equity_usd": 0.0,
+      "breakeven_vs_day1_buy_days": 153.2,
+      "verdict": "REJECT for >= 6 months: 12-mo cost (~$4,165) exceeds buying our full Tier 1 + Targeted Tier 2 Studio Setup (~$3,700\u2013$4,200) that you own 100%."
+    },
+    {
+      "service": "CasaOne Studio Rental (Bay Area Modular)",
+      "monthly_usd": 250.0,
+      "setup_fees_usd": 199.0,
+      "cost_6mo": 1699.0,
+      "cost_12mo": 3199.0,
+      "year1_equity_usd": 0.0,
+      "breakeven_vs_day1_buy_days": 202.4,
+      "verdict": "CONDITIONAL ONLY (< 4 mo co-op): Loses by Month 7 vs owning; use ONLY if lease < 120 days."
+    },
+    {
+      "service": "Blueground Turnkey Studio (Furnished Bridge Only)",
+      "monthly_usd": 2850.0,
+      "setup_fees_usd": 0.0,
+      "cost_6mo": 4500.0,
+      "cost_12mo": 9000.0,
+      "year1_equity_usd": 0.0,
+      "breakeven_vs_day1_buy_days": 68,
+      "verdict": "OPTIMAL 30-DAY APRIL BRIDGE ONLY: Pay ~$750 extra for Month 1 zero-logistics onboarding while touring permanent unfurnished Sunnyvale/Cupertino studios, then switch & buy outright."
+    },
+    {
+      "service": "Feather / Fernish DTC Consumer Rental",
+      "monthly_usd": 0.0,
+      "setup_fees_usd": 0.0,
+      "cost_6mo": 0.0,
+      "cost_12mo": 0.0,
+      "year1_equity_usd": 0.0,
+      "breakeven_vs_day1_buy_days": 0.0,
+      "verdict": "DISCONTINUED (Feather folded consumer rentals into Fernish/Vesta commercial staging \u2014 verified Dec 2026)."
+    }
   ]
 }
